@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>RealtorKit · 광고 문구</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-inner">
+      <a class="brand" href="/">RealtorKit</a>
+      <nav aria-label="서비스">
+        <a href="/">단지 매물</a>
+        <a href="/customer">고객관리</a>
+        <a href="/ad-copy" aria-current="page">광고 문구</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>광고 문구</h1>
+    <div class="workspace">
+      <form id="property" class="panel" novalidate aria-labelledby="property-title">
+        <h2 id="property-title">매물 정보</h2>
+        <div class="form-grid">
+          <label class="wide">단지
+            <select name="complex_no" required aria-describedby="options-status">
+              <option value="">단지 선택</option>
+              <option value="manual">목록에 없는 단지 (직접 입력)</option>
+            </select>
+          </label>
+          <p class="wide inline-status" id="options-status" role="status">단지 목록을 불러오고 있어요.</p>
+          <button type="button" id="retry-options" class="button secondary wide" hidden>단지 목록 다시 불러오기</button>
+          <label class="wide" data-when="manual-complex" hidden>단지 이름
+            <input name="complex_name" maxlength="100">
+          </label>
+          <label>동
+            <input name="dong" list="dong-options" maxlength="30" placeholder="예: 104동" required>
+          </label>
+          <datalist id="dong-options"></datalist>
+          <label>호수
+            <input name="unit" inputmode="numeric" pattern="[0-9]{1,4}" maxlength="4" placeholder="예: 1203" required>
+          </label>
+          <label>층
+            <input name="floor" inputmode="numeric" pattern="[0-9]+" required>
+          </label>
+          <label>총 층수
+            <input name="total_floors" inputmode="numeric" pattern="[0-9]+" required>
+          </label>
+          <p class="wide help">호수로 층을 계산하고, 수집한 매물이 있으면 동의 총 층수를 채워요. 두 값 모두 고칠 수 있어요.</p>
+          <div class="wide">
+            <label for="area">면적 선택 <span id="area-badge" class="fill-badge" hidden></span></label>
+            <select name="area" id="area" required aria-describedby="area-note">
+              <option value="">면적 선택</option>
+              <option value="manual">전용면적 직접 입력</option>
+            </select>
+            <div class="fill-evidence">
+              <p class="help" id="area-note" role="status"></p>
+              <button type="button" class="button secondary" id="delete-area-memory" aria-label="면적의 라인 기억 지우기" hidden>지우기</button>
+            </div>
+          </div>
+          <label data-when="manual-area" hidden>전용면적 (㎡)
+            <input name="exclusive_m2" inputmode="decimal" pattern="[0-9]+(\.[0-9]+)?">
+          </label>
+          <label data-when="manual-area" hidden>평형 이름 <span class="optional">선택</span>
+            <input name="area_name" maxlength="40" placeholder="예: 84A">
+          </label>
+          <div>
+            <label for="property-type">타입 <span class="optional">선택</span> <span id="type-badge" class="fill-badge" hidden></span></label>
+            <input name="type" id="property-type" maxlength="12" placeholder="예: 59A" aria-describedby="type-note">
+            <p class="help" id="type-note" role="status"></p>
+          </div>
+          <label>제목 꾸밈말 <span class="optional">선택 · 최대 10자</span>
+            <input name="headline" list="headline-options" maxlength="10">
+          </label>
+          <datalist id="headline-options"></datalist>
+          <label class="wide">거래 유형
+            <select name="trade_type" required>
+              <option value="">거래 유형 선택</option><option value="A1">매매</option><option value="B1">전세</option><option value="B2">월세</option>
+            </select>
+          </label>
+          <label class="wide" data-when="sale" hidden>매매가 (만 원)
+            <input name="price" inputmode="numeric" pattern="[0-9]+">
+          </label>
+          <label data-when="lease" hidden>보증금 (만 원)
+            <input name="deposit" inputmode="numeric" pattern="[0-9]+">
+          </label>
+          <label data-when="monthly" hidden>월세 (만 원)
+            <input name="rent" inputmode="numeric" pattern="[0-9]+">
+          </label>
+          <div>
+            <label for="direction">향 <span class="optional">선택</span> <span id="direction-badge" class="fill-badge" hidden></span></label>
+            <select name="direction" id="direction" aria-describedby="direction-note">
+              <option value="">향 선택</option><option>남향</option><option>남동향</option><option>남서향</option><option>동향</option><option>서향</option><option>북향</option><option>북동향</option><option>북서향</option>
+            </select>
+            <div class="fill-evidence">
+              <p class="help" id="direction-note" role="status"></p>
+              <button type="button" class="button secondary" id="delete-direction-memory" aria-label="향의 라인 기억 지우기" hidden>지우기</button>
+            </div>
+          </div>
+          <label>수리 상태 <span class="optional">선택</span>
+            <select name="repair">
+              <option value="">수리 상태 선택</option><option value="basic">기본</option><option value="partial">일부 수리</option><option value="full">올수리</option>
+            </select>
+          </label>
+          <label class="wide">입주 가능 시기 <span class="optional">선택</span>
+            <select name="move_in">
+              <option value="">입주 시기 선택</option><option value="now">즉시</option><option value="negotiable">협의</option><option value="date">날짜 선택</option>
+            </select>
+          </label>
+          <label class="wide" data-when="date" hidden>입주 날짜
+            <input name="move_in_date" type="date">
+          </label>
+          <fieldset class="wide options-group">
+            <legend>옵션 <span class="optional">선택</span></legend>
+            <div id="property-options" class="option-grid"></div>
+            <label>기타 옵션 <span class="optional">최대 60자</span>
+              <input name="other_options" maxlength="60" placeholder="쉼표로 구분">
+            </label>
+          </fieldset>
+          <label>잔금 조건 <span class="optional">선택</span>
+            <select name="balance">
+              <option value="none">없음</option><option value="until">날짜까지</option><option value="after">날짜 이후</option><option value="negotiable">협의</option>
+            </select>
+          </label>
+          <label data-when="balance-date" hidden>잔금 날짜
+            <input name="balance_date" type="date">
+          </label>
+          <label class="wide">특이사항 <span class="optional">선택 · 최대 100자</span>
+            <textarea name="memo" rows="2" maxlength="100" aria-describedby="memo-help"></textarea>
+          </label>
+          <p class="wide help" id="memo-help">특징을 쉼표로 나눠 쓰세요. 고객·집주인 정보는 쓰지 마세요.</p>
+        </div>
+        <div id="memory-offer" class="fill-evidence" hidden>
+          <p id="memory-offer-note" class="help" role="status"></p>
+          <button type="button" class="button secondary" id="use-memory" aria-describedby="memory-offer-note">기억값 쓰기</button>
+        </div>
+        <div class="generation-options">
+          <label class="check"><input name="remember_line" type="checkbox" checked> 이 동·라인 기억하기</label>
+          <label class="check"><input name="exact_floor" type="checkbox"> 정확한 층 넣기</label>
+          <label class="check"><input name="llm" type="checkbox" checked aria-describedby="llm-help"> LLM 후보도 받기</label>
+          <p class="help" id="llm-help">LLM 후보는 보통 20초~3분 걸려요. 후보가 많으면 두 개씩 차례로 실행돼요.</p>
+        </div>
+        <p id="form-status" class="help" aria-live="polite"></p>
+        <p id="generate-error" class="error" role="alert"></p>
+        <button class="button primary" type="submit" aria-describedby="form-status" disabled>문구 만들기</button>
+        <p id="remember-result" class="inline-status" role="status"></p>
+      </form>
+
+      <div class="results">
+        <section class="panel" aria-labelledby="similar-title">
+          <h2 id="similar-title">유사 매물</h2>
+          <p class="help">네이버 매물에는 호수가 없어 같은 라인인지는 알 수 없습니다. 향·층을 보고 직접 판단하세요.</p>
+          <p class="inline-status" id="similar-status" role="status"></p>
+          <button type="button" id="retry-similar" class="button secondary" hidden>유사 매물 다시 불러오기</button>
+          <div id="same-listings"></div>
+          <details id="other-listings" hidden>
+            <summary></summary>
+            <div id="other-table"></div>
+          </details>
+          <p class="help" id="references-status" role="status" hidden></p>
+        </section>
+        <section class="panel" aria-labelledby="draft-title">
+          <h2 id="draft-title" tabindex="-1">문구 후보</h2>
+          <p class="inline-status" id="draft-empty">매물 정보를 입력하고 ‘문구 만들기’를 누르세요.</p>
+          <p class="inline-status" id="llm-status" role="status"></p>
+          <div id="candidates" class="candidates" aria-label="문구 후보 목록" hidden></div>
+          <div id="draft" hidden>
+            <h3 id="editor-title" tabindex="-1">선택한 문구 다듬기</h3>
+            <div id="editors"></div>
+            <button type="button" class="button primary" id="copy-all">모두 복사</button>
+            <textarea id="manual-copy" aria-label="직접 복사할 문구" rows="4" readonly hidden></textarea>
+            <p id="copy-status" class="inline-status" role="status"></p>
+          </div>
+        </section>
+      </div>
+    </div>
+    <details id="line-memory" class="panel">
+      <summary>라인 기억</summary>
+      <div id="memory-list"></div>
+      <p id="memory-list-status" class="inline-status" role="status"></p>
+      <section class="line-import" aria-labelledby="line-import-title">
+        <h3 id="line-import-title">표 가져오기</h3>
+        <label for="line-csv">CSV 붙여넣기</label>
+        <textarea id="line-csv" rows="4" spellcheck="false"></textarea>
+        <label for="line-csv-file">CSV 파일 고르기</label>
+        <input type="file" id="line-csv-file" accept=".csv,text/csv">
+        <div class="import-actions">
+          <button type="button" class="button secondary" id="preview-line-csv" disabled>미리 보기</button>
+          <button type="button" class="button primary" id="apply-line-csv" disabled>가져오기</button>
+        </div>
+        <p id="line-import-status" class="inline-status" role="status"></p>
+        <div id="line-import-preview"></div>
+      </section>
+    </details>
+    <details id="candidate-history" class="panel">
+      <summary>후보 기록 (최근 90일)</summary>
+      <p class="help">선택률은 고른 수를 성공 수로 나눈 값입니다. 다시 복사하면 마지막으로 고른 후보가 반영됩니다.</p>
+      <p id="history-status" class="inline-status" role="status"></p>
+      <div id="history-table"></div>
+    </details>
+  </main>
+  <script type="module" src="/src/ad-copy/main.js"></script>
+</body>
+</html>

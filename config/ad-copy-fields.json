@@ -1,0 +1,4 @@
+[
+  {"id":"title","label":"제목(매물 특징)","maxChars":40,"kind":"line"},
+  {"id":"detail","label":"상세설명","maxChars":null,"storageMaxChars":4000,"kind":"multiline"}
+]

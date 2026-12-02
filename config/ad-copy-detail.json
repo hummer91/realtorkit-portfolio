@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "intro": {"icon":"🏡"},
+    "highlights": {"icon":"✨","title":"눈여겨볼 부분"},
+    "options": {"icon":"🏠","title":"알찬 옵션 구성"},
+    "contract": {"icon":"📌","title":"입주 및 계약 안내"},
+    "contact": {"icon":"📞","title":"매물 문의·상담"}
+  },
+  "bullet": "👉",
+  "headlineSuggestions": ["꿀매물","급매","로열층","첫 입주"],
+  "options": [
+    {"id":"system_aircon","label":"시스템에어컨","countLabel":"대수","summary":"시스템에어컨 {count}대","text":"시스템에어컨 {count}대 설치"},
+    {"id":"entrance_partition","label":"현관 중문","summary":"현관 중문","text":"현관 중문 설치"},
+    {"id":"induction","label":"인덕션","summary":"인덕션","text":"인덕션 설치"},
+    {"id":"dishwasher","label":"식기세척기","summary":"식기세척기","text":"식기세척기 설치"},
+    {"id":"bidet","label":"비데","countLabel":"대수","summary":"비데 {count}대","text":"비데 {count}대 설치"},
+    {"id":"built_in_wardrobe","label":"붙박이장","countLabel":"방 수","summary":"방 {count}곳 붙박이장","text":"방 {count}곳 붙박이장 설치"},
+    {"id":"balcony_extension","label":"발코니 확장","summary":"발코니 확장","text":"발코니 확장"},
+    {"id":"built_in_fridge","label":"빌트인 냉장고","summary":"빌트인 냉장고","text":"빌트인 냉장고 설치"},
+    {"id":"kimchi_fridge","label":"김치냉장고","summary":"김치냉장고","text":"김치냉장고 설치"},
+    {"id":"dryer","label":"건조기","summary":"건조기","text":"건조기 설치"}
+  ],
+  "text": {
+    "exactFloor": "{total}층 중 {floor}층",
+    "preferredFloor": "선호도 높은 고층부",
+    "floorBandTotal": "{floor}(총 {total}층)",
+    "direction": "{value} 세대",
+    "optionHighlights": "{first} 등 생활 편의 옵션 완비",
+    "optionValue": "별도 옵션 설치 부담을 줄일 수 있는 실속 있는 집",
+    "repair": {"full":"올수리 완료","partial":"일부 수리 완료"},
+    "price": {"A1":"매매가 {value} 원","B1":"전세보증금 {value} 원","deposit":"보증금 {value} 원","rent":"월세 {value} 원"},
+    "moveIn": {"now":"즉시 입주 가능","negotiable":"입주 일정 협의 가능","date":"{date} 입주 가능"},
+    "balance": {"until":"{date}까지 잔금 가능 조건","after":"{date} 이후 잔금 가능","negotiable":"잔금 일정 협의 가능"},
+    "balanceAdvice": "잔금 일정 맞추실 수 있는 분께 추천",
+    "consultation": "상세 조건 및 방문 일정 개별 상담 가능",
+    "manyOptions": "다양한 옵션을 갖춘",
+    "listing": "{listing} 매물입니다.",
+    "inquiries": "궁금하신 사항은 편하게 문의해 주세요.",
+    "guidance": "친절하고 꼼꼼하게 안내해 드리겠습니다."
+  },
+  "evaluationWords": ["최저가","초급매","급매","꿀매물","로열층","고층"]
+}

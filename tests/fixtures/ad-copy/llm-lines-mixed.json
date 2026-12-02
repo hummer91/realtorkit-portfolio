@@ -1,0 +1,14 @@
+{
+  "lines": [
+    {"section":"intro","text":"다른 첫 줄","from":null,"sources":[],"reason":""},
+    {"section":"highlights","text":" ✨ 👉 ■ - 남향 세대 ","from":null,"sources":[],"reason":""},
+    {"section":"highlights","text":"조합원 물건으로 풍부한 옵션 구성","from":"special-1","sources":["special","options","unknown"],"reason":"특이사항과 옵션을 한 줄에 묶음"},
+    {"section":"options","text":"시스템에어컨 4대 구비","from":null,"sources":["options"],"reason":""},
+    {"section":"options","text":"비데 5대 설치","from":null,"sources":["options"],"reason":"새 숫자"},
+    {"section":"contact","text":"급매 매물입니다.","from":null,"sources":[],"reason":"새 평가"},
+    {"section":"contact","text":"010-1234-5678 문의","from":null,"sources":[],"reason":""},
+    {"section":"highlights","text":"줄바꿈\n있는 줄","from":null,"sources":[],"reason":""},
+    {"section":"options","text":"가나다라마바사아자차카타파하가나다라마바사아자차카타파하가나다라마바사아자차카타파하가나다라마바사아자차카타파하가나다라마바사아자차카타파하가나다라마바사아자차카타파하","from":null,"sources":[],"reason":""},
+    {"section":"options","text":"👉  ","from":null,"sources":[],"reason":""}
+  ]
+}
